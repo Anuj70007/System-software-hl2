@@ -1,0 +1,32 @@
+/*
+============================================================================
+Name : 7.c
+Author : Anuj chaudhary
+Description : Write a simple program to print the created thread ids.
+Date: 19th Sep, 2024.
+============================================================================
+*/
+
+#include <pthread.h>
+#include <stdio.h>
+
+void* sampleFunction()
+{
+    printf("Running in thread with thread ID: %lu\n", pthread_self());
+}
+
+void main()
+{
+    pthread_t threadID;
+
+    if(pthread_create(&threadID, NULL, sampleFunction, NULL))
+        perror("Error while creating thread");
+
+    pthread_exit(NULL);
+}
+
+/*
+Output:
+anuj@anuj-LOQ-15APH8:~/hl2$ ./7
+Running in thread with thread ID: 140108317587136
+*/
